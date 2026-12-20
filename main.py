@@ -24,6 +24,10 @@ def check(line: str) -> None:
         raise ValueError("entry line is empty or whitespace only")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing space")
+    if "  " in line:
+        raise ValueError("entry must not contain double spaces")
     if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError(
             f"entry is {len(line)} characters; gate allows 1-{MAX_CHARS}"
